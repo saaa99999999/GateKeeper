@@ -1,5 +1,10 @@
 package public
 
+import (
+	"fmt"
+	"os"
+)
+
 const (
 	ValidatorKey        = "ValidatorKey"
 	TranslatorKey       = "TranslatorKey"
@@ -24,12 +29,21 @@ const (
 	//distributed limter prefix
 	DistributedLimiterPrefix = "dist_limiter_"
 
-	JwtSignKey = "my_sign_key"
 	JwtExpires = 60 * 60
 
 	//middleware context key
 	ServiceDetailContextKey = "service"
 )
+
+func GetJwtSignKey() string {
+	key := os.Getenv("JWT_SIGN_KEY")
+	if key == "" {
+		fmt.Fprintf(os.Stderr, "fatal: JWT_SIGN_KEY is not set. Generate one with: openssl rand -base64 32
+")
+		os.Exit(1)
+	}
+	return key
+}
 
 var (
 	LoadTypeMap = map[int]string{

@@ -7,7 +7,7 @@ import (
 
 func JwtDecode(tokenString string) (*jwt.StandardClaims, error) {
 	token, err := jwt.ParseWithClaims(tokenString, &jwt.StandardClaims{}, func(token *jwt.Token) (interface{}, error) {
-		return []byte(JwtSignKey), nil
+		return []byte(GetJwtSignKey()), nil
 	})
 	if err != nil {
 		return nil, err
@@ -20,7 +20,7 @@ func JwtDecode(tokenString string) (*jwt.StandardClaims, error) {
 }
 
 func JwtEncode(claims jwt.StandardClaims) (string, error) {
-	mySigningKey := []byte(JwtSignKey)
+	mySigningKey := []byte(GetJwtSignKey())
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 	return token.SignedString(mySigningKey)
 }

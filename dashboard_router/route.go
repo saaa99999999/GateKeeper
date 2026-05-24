@@ -10,6 +10,7 @@ import (
 	"github.com/swaggo/files"
 	"github.com/swaggo/gin-swagger"
 	"log"
+	"os"
 )
 
 // @title Swagger Example API
@@ -80,7 +81,11 @@ func InitRouter(middlewares ...gin.HandlerFunc) *gin.Engine {
 	if !ok {
 		log.Fatalf("redis.default.config err")
 	}
-	store, err := sessions.NewRedisStore(10, "tcp", redisConf.ProxyList[0], redisConf.Password, []byte("secret"))
+	sessionSecret := os.Getenv("SESSION_SECRET")
+	if sessionSecret == "" {
+		log.Fatalf("SESSION_SECRET env var is not set")
+	}
+	store, err := sessions.NewRedisStore(10, "tcp", redisConf.ProxyList[0], redisConf.Password, []byte(sessionSecret))
 	if err != nil {
 		log.Fatalf("sessions.NewRedisStore err:%v", err)
 	}
